@@ -1,0 +1,57 @@
+
+<?xml version="1.0"?>
+
+<robot name="diffbot">
+
+  <!-- Main robot body -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.40 0.30 0.15"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.3 0.8 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Laser scanner -->
+  <link name="laser_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.05"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Camera -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.06 0.08 0.05"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0.1 0.8 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Fixed joint for laser -->
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0.10 0 0.15" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Fixed joint for camera -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.12 0 0.25"
+            rpy="0 0.2618 0"/>
+  </joint>
+
+</robot>
