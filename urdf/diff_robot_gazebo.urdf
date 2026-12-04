@@ -17,47 +17,6 @@
     </inertial>
   </link>
 
-  <!-- Laser -->
-  <link name="laser_link">
-    <visual>
-      <geometry><cylinder radius="0.05" length="0.05"/></geometry>
-      <material name="red"><color rgba="0.9 0.1 0.1 1"/></material>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.05" length="0.05"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.1"/>
-      <inertia ixx="0.00003646" ixy="0" ixz="0"
-               iyy="0.00003646" iyz="0" izz="0.000125"/>
-    </inertial>
-  </link>
-  <joint name="laser_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="laser_link"/>
-    <origin xyz="0.10 0 0.15" rpy="0 0 0"/>
-  </joint>
-
-  <!-- Camera -->
-  <link name="camera_link">
-    <visual>
-      <geometry><box size="0.06 0.08 0.05"/></geometry>
-      <material name="green"><color rgba="0.1 0.8 0.2 1"/></material>
-    </visual>
-    <collision>
-      <geometry><box size="0.06 0.08 0.05"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.15"/>
-      <inertia ixx="0.00011125" ixy="0" ixz="0"
-               iyy="0.00007625" iyz="0" izz="0.000125"/>
-    </inertial>
-  </link>
-  <joint name="camera_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="camera_link"/>
-    <origin xyz="0.12 0 0.25" rpy="0 0.2618 0"/>
-  </joint>
 
   <!-- Left wheel -->
   <link name="left_wheel_link">
@@ -109,6 +68,7 @@
     <dynamics damping="0.05" friction="0"/>
   </joint>
 
+
   <!-- Passive spherical caster -->
   <link name="caster_link">
     <visual>
@@ -119,7 +79,7 @@
       <geometry><sphere radius="0.035"/></geometry>
     </collision>
     <inertial>
-      <mass value="0.1"/>
+      <mass value="0.5"/>
       <inertia ixx="0.000049" ixy="0" ixz="0"
                iyy="0.000049" iyz="0" izz="0.000049"/>
     </inertial>
@@ -131,6 +91,33 @@
   </joint>
 
   <gazebo reference="caster_link">
+    <mu1>0</mu1>
+    <mu2>0</mu2>
+  </gazebo>
+
+
+    <!-- Passive spherical caster -->
+  <link name="caster_link_2">
+    <visual>
+      <geometry><sphere radius="0.035"/></geometry>
+      <material name="caster_gray"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <geometry><sphere radius="0.035"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.000049" ixy="0" ixz="0"
+               iyy="0.000049" iyz="0" izz="0.000049"/>
+    </inertial>
+  </link>
+  <joint name="caster_joint_2" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link_2"/>
+    <origin xyz="0.15 0 -0.085"/>
+  </joint>
+
+  <gazebo reference="caster_link_2">
     <mu1>0</mu1>
     <mu2>0</mu2>
   </gazebo>
